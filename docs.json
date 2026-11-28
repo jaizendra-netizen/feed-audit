@@ -1,0 +1,10 @@
+{
+  "name": "feed-audit",
+  "description": "C command-line tool for B2B social listening: buyer share per feed or commenter sample, recall lost by narrowing a query, and yield from raw feed to qualified people.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

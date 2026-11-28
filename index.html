@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>feed-audit | OneGTMLab</title>
+<meta name="description" content="C command-line tool for B2B social listening: buyer share per feed or commenter sample, recall lost by narrowing a query, and yield from raw feed to qualified people.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">feed-audit</h1>
+<p dir="auto">A small C command-line tool for three measurements from the<br>
+<a href="https://www.onegtmlab.dev/growth-playbooks/social-listening">Social Listening Playbook</a>.<br>
+The playbook's point is that B2B social listening is mostly a filtering problem: the feed is easy to switch on, and the<br>
+work is choosing feeds that contain your buyer and qualifying every person before anyone is contacted. This tool does the<br>
+counting for the steps that need numbers. C99, no dependencies, builds with <code class="notranslate">make</code>.</p>
+<h2 dir="auto">1. Measure who is in a feed before choosing it</h2>
+<p dir="auto">Event and topic feeds are often full of sellers, because vendor staff post the most about events. Practitioner creators draw<br>
+practitioners and service providers. Before building on a feed, or watching a creator, read who actually posts or comments<br>
+and label each author after reading their title: <code class="notranslate">buyer</code>, <code class="notranslate">seller</code>, <code class="notranslate">agency</code> or <code class="notranslate">other</code>. Put the labels in a CSV:</p>
+<pre class="notranslate"><code class="notranslate">feed,label
+conference-feed,seller
+conference-feed,buyer
+creator-comments,agency
+</code></pre>
+<p dir="auto">Then count the share per feed:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">make
+./feed-audit share examples/sample.csv
+./feed-audit share examples/sample.csv --min-buyer 20   <span class="pl-c"><span class="pl-c">#</span> exit 1 if any feed has under 20% buyers</span></pre></div>
+<p dir="auto">The labels are a person's judgment (or the output of a title-grading step); the tool never guesses a label from a title. A<br>
+label it does not know is rejected with the row number. Commas inside the feed name are fine; the label is the last field.</p>
+<h2 dir="auto">2. Keep the query broad: measure recall lost by narrowing</h2>
+<p dir="auto">The playbook writes the search query for recall and lets the qualification prompt handle precision, because narrowing a query<br>
+loses posts you wanted. Count the posts a broad query and a narrower one return over the same period:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./feed-audit recall 100 60      <span class="pl-c"><span class="pl-c">#</span> 40.0% of recall lost</span></pre></div>
+<h2 dir="auto">3. Expect a large drop: measure yield</h2>
+<p dir="auto">Each step from raw feed to qualified person (title grading, company qualification, the check that the person still works<br>
+there) removes people. Record the raw count and the qualified count to know the real yield of a feed:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./feed-audit yield 200 5        <span class="pl-c"><span class="pl-c">#</span> 2.5% of the raw feed qualified</span></pre></div>
+<p dir="auto">The numbers in the examples are made up.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">make <span class="pl-c1">test</span></pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/feed-audit">github.com/jaizendra-netizen/feed-audit</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
